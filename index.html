@@ -800,7 +800,7 @@
         }
     </script>
 
-    <!-- Date-Aware Festive & Admission Controller + First-Tap Auto Tune -->
+    <!-- Date-Aware Festive & Admission Controller (Shows on every reload within active dates) -->
     <script>
         let activeAudioCtx = null;
         let activeTuneMode = 'jingle';
@@ -827,7 +827,6 @@
 
         function closeFestivePopup() {
             stopFestiveTune();
-            sessionStorage.setItem('pe_popup_dismissed', '1');
             const popup = document.getElementById('site-popup-notice');
             if (popup) popup.style.display = 'none';
         }
@@ -910,10 +909,9 @@
             const ribbonText = document.getElementById('festive-ribbon-text');
             const badges = document.getElementById('hero-festive-badges');
 
-            const dismissed = sessionStorage.getItem('pe_popup_dismissed') === '1';
             const hasTune = isChristmasActive || isNewYearActive || isRepublicDayActive || isIndependenceDayActive;
 
-            if (!dismissed && popup && (hasTune || isAdmissionPopupActive)) {
+            if (popup && (hasTune || isAdmissionPopupActive)) {
                 popup.style.display = 'flex';
                 if (hasTune && tuneBtn) {
                     tuneBtn.style.display = 'inline-flex';
