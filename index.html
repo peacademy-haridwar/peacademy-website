@@ -647,7 +647,7 @@
         <span id="festive-ribbon-text"></span>
     </div>
 
-    <!-- Header -->
+    <!-- Header (Admissions button removed to avoid repetition) -->
     <header>
         <div class="brand-container">
             <img src="Academy_logo.jpg" alt="Parashar Educational Academy Logo" class="academy-logo">
@@ -656,7 +656,6 @@
                 <p>Traditional Education in Modern Way</p>
             </div>
         </div>
-        <a href="contact.html" class="btn-admission">Admissions Open (2027-28)</a>
     </header>
 
     <!-- Navigation Menu Bar (Mobile 3-Line Menu + Editable Links List) -->
@@ -946,7 +945,6 @@
                     popupMsg.innerHTML = '<strong>Parashar Educational Academy</strong><br>Playgroup to Class 8 • सत्र <strong>2027-28</strong><br>ऑनलाइन आवेदन प्रारंभ हैं।';
                 }
 
-                // Auto-play tune on first touch/click inside the popup (browser policy safe)
                 if (hasTune) {
                     const startOnFirstTap = (e) => {
                         if (tuneHasAutoStarted) return;
@@ -975,7 +973,7 @@
                 if (isRepublicDayActive) parts.push('🇮🇳 गणतंत्र दिवस');
                 if (isIndependenceDayActive) parts.push('🇮🇳 स्वतंत्रता दिवस');
                 parts.push('🕉️ अर्धकुंभ हरिद्वार 2027');
-                parts.push('Admissions Open (2027-28)');
+                if (isAdmissionPopupActive) parts.push('Admissions Open (2027-28)');
                 ribbonText.textContent = parts.join(' • ');
             }
 
