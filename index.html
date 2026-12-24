@@ -499,23 +499,18 @@
             margin-top: 30px;
             font-size: 14px;
         }
-        .popup-audio-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-        .popup-audio-btn {
-            flex: 1;
-            min-width: 140px;
-            border: none;
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            color: #ffffff;
-            background: linear-gradient(135deg, #dc2626, #15803d);
+
+        /* Clean Centered Popup Styling */
+        .popup-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+            max-width: 430px;
+            width: 100%;
+            padding: 26px 22px 22px;
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.38);
+            position: relative;
+            border-top: 6px solid #d97706;
+            text-align: center;
         }
         .popup-apply-btn {
             display: block;
@@ -524,11 +519,54 @@
             text-decoration: none;
             background: linear-gradient(135deg, #d97706, #b45309);
             color: #ffffff;
-            padding: 11px;
-            border-radius: 8px;
+            padding: 12px;
+            border-radius: 10px;
             font-weight: 600;
             font-size: 14px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+        }
+        .popup-bottom-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .popup-close-btn {
+            flex: 1;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .popup-tune-icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #1e3a8a;
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        @keyframes bellRing {
+            0%, 100% { transform: rotate(0deg); }
+            15% { transform: rotate(16deg); }
+            30% { transform: rotate(-16deg); }
+            45% { transform: rotate(12deg); }
+            60% { transform: rotate(-10deg); }
+            75% { transform: rotate(6deg); }
+        }
+        .bell-swing {
+            display: inline-block;
+            animation: bellRing 1.6s ease-in-out infinite;
         }
 
         @media (max-width: 900px) {
@@ -565,42 +603,32 @@
 </head>
 <body>
 
-    <!-- Smart Festive & Admission Popup -->
+    <!-- Clean Centered Festive & Admission Popup -->
     <div id="site-popup-notice" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.75); z-index: 99999; display: none; justify-content: center; align-items: center; padding: 16px;">
-        <div id="popup-card" style="background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); max-width: 470px; width: 100%; padding: 24px; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,0.35); position: relative; border-top: 6px solid #d97706; text-align: left;">
+        <div id="popup-card" class="popup-card">
             <span id="popup-close-x" onclick="closeFestivePopup()" style="position: absolute; top: 10px; right: 16px; font-size: 26px; font-weight: bold; color: #64748b; cursor: pointer;">&times;</span>
 
-            <div id="popup-badge" style="display:inline-block; background:#fef3c7; color:#b45309; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
+            <div id="popup-badge" style="display:inline-block; background:#fef3c7; color:#b45309; font-size:11.5px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px;">
                 🎓 Admissions Open (2027-28)
             </div>
-            <h3 id="popup-title" style="color: #1e3a8a; font-size: 20px; margin-bottom: 8px; font-family: 'Cinzel', serif;">
+            <h3 id="popup-title" style="color: #1e3a8a; font-size: 22px; margin-bottom: 10px; font-family: 'Cinzel', serif; line-height: 1.3;">
                 Parashar Educational Academy
             </h3>
 
-            <p id="popup-message" style="font-size: 14px; color: #334155; line-height: 1.6; margin-bottom: 14px;">
-                प्रिय अभिभावकों व विद्यार्थियों,<br>
+            <p id="popup-message" style="font-size: 14px; color: #334155; line-height: 1.7; margin-bottom: 18px;">
                 सत्र <strong>2027-28</strong> के प्रवेश प्रारंभ हैं।
             </p>
-
-            <div id="popup-audio-row" class="popup-audio-row" style="display:none;">
-                <button id="popup-play-btn" class="popup-audio-btn" onclick="playCurrentFestiveTune()">
-                    <i class="fa-solid fa-bell"></i> Play Tune
-                </button>
-                <button onclick="stopFestiveTune()" style="border: 1px solid #cbd5e1; background: #ffffff; color: #334155; padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;">
-                    <i class="fa-solid fa-stop"></i> Stop
-                </button>
-            </div>
 
             <a id="popup-apply-link" class="popup-apply-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScm4b_-Jk4eamB45AvGUd49fcUIcNhB6rJ7DXuD78LnHogfvA/viewform?usp=publish-editor" target="_blank">
                 📝 Admissions Open (2027-28) — Apply Online
             </a>
 
-            <div style="background: #f1f5f9; padding: 12px; border-radius: 10px; font-size: 12.5px; color: #1e293b; margin-bottom: 12px; border-left: 4px solid #ea580c;">
-                <strong>📍 Subhashgarh, Haridwar</strong> • Playgroup to Class 8<br>
-                <strong>📞 Helpline:</strong> 9997064263 • <strong>🌐 Portal:</strong> peacademy.in
+            <div class="popup-bottom-row">
+                <button onclick="closeFestivePopup()" class="popup-close-btn">Close &amp; Continue</button>
+                <button id="popup-tune-icon-btn" class="popup-tune-icon-btn" onclick="toggleFestiveTune()" title="Play / Mute Tune" aria-label="Play or Mute Tune">
+                    <i id="popup-tune-icon" class="fa-solid fa-bell"></i>
+                </button>
             </div>
-
-            <button onclick="closeFestivePopup()" style="width: 100%; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;">Close & Continue</button>
         </div>
     </div>
 
@@ -608,7 +636,7 @@
     <div class="top-bar">
         <div>📍 Subhashgarh, Haridwar</div>
         <div>
-            <a href="staff-login.html" style="color: #38bdf8; text-decoration: none; margin-right: 6px;"><i class="fa-solid fa-lock"></i> Staff & Admin Login</a> |
+            <a href="staff-login.html" style="color: #38bdf8; text-decoration: none; margin-right: 6px;"><i class="fa-solid fa-lock"></i> Staff &amp; Admin Login</a> |
             <a href="tel:9997064263" style="text-decoration: none; color: #38bdf8;"><i class="fa-solid fa-phone" style="margin-right: 3px;"></i>9997064263</a> |
             <a href="mailto:p.e.academy@live.com">p.e.academy@live.com</a>
         </div>
@@ -674,7 +702,7 @@
                 <p>Playgroup, Nursery, LKG, UKG - Building a strong foundation with care, play, and interactive learning methods.</p>
             </div>
             <div class="card">
-                <h3>Primary & Junior High</h3>
+                <h3>Primary &amp; Junior High</h3>
                 <p>Class 1st to 8th Class - Focus on core academics, discipline, values, and modern conceptual clarity.</p>
             </div>
             <div class="card">
@@ -720,7 +748,7 @@
 
         <div class="interactive-grid">
             <div class="interactive-box">
-                <h3>School Events & Holidays Calendar</h3>
+                <h3>School Events &amp; Holidays Calendar</h3>
                 <p>Monthly calendar and holiday list</p>
                 <div class="frame-wrapper">
                     <iframe src="https://calendar.google.com/calendar/embed?src=p.e.academy2010%40gmail.com&src=en.indian%23holiday%40group.v.calendar.google.com&ctz=Asia%2FKolkata" scrolling="no"></iframe>
@@ -752,14 +780,14 @@
             <img src="Academy_logo.jpg" alt="PE Academy App Logo">
             <div>
                 <h4>Install PE Academy App</h4>
-                <p>Quick access to School Updates & Fee Payment</p>
+                <p>Quick access to School Updates &amp; Fee Payment</p>
             </div>
         </div>
         <button id="pwa-install-btn" class="pwa-btn">📲 Install App</button>
     </div>
 
     <footer>
-        <p>&copy; 2026-27 Parashar Educational Academy (peacademy.in). All Rights Reserved. | <a href="privacy.html" style="color: #38bdf8; text-decoration: none;">Privacy & Terms</a></p>
+        <p>&copy; 2026-27 Parashar Educational Academy (peacademy.in). All Rights Reserved. | <a href="privacy.html" style="color: #38bdf8; text-decoration: none;">Privacy &amp; Terms</a></p>
     </footer>
 
     <!-- Mobile Menu Toggle -->
@@ -773,15 +801,25 @@
         }
     </script>
 
-    <!-- Date-Aware Festive & Admission Controller + Built-in Tune Audio -->
+    <!-- Date-Aware Festive & Admission Controller + First-Tap Auto Tune -->
     <script>
         let activeAudioCtx = null;
         let activeTuneMode = 'jingle';
         let audioTimers = [];
+        let isTunePlaying = false;
+        let tuneHasAutoStarted = false;
+
+        function setTuneIcon(playing) {
+            const icon = document.getElementById('popup-tune-icon');
+            if (!icon) return;
+            icon.className = playing ? 'fa-solid fa-volume-high' : 'fa-solid fa-bell';
+        }
 
         function stopFestiveTune() {
             audioTimers.forEach(t => clearTimeout(t));
             audioTimers = [];
+            isTunePlaying = false;
+            setTuneIcon(false);
             if (activeAudioCtx) {
                 activeAudioCtx.close().catch(() => {});
                 activeAudioCtx = null;
@@ -800,6 +838,8 @@
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return;
             activeAudioCtx = new AudioCtx();
+            isTunePlaying = true;
+            setTuneIcon(true);
             let offset = 0;
 
             sequence.forEach(([freq, dur]) => {
@@ -820,6 +860,12 @@
                 audioTimers.push(timer);
                 offset += dur;
             });
+
+            const endTimer = setTimeout(() => {
+                isTunePlaying = false;
+                setTuneIcon(false);
+            }, offset + 80);
+            audioTimers.push(endTimer);
         }
 
         function playCurrentFestiveTune() {
@@ -838,6 +884,14 @@
             }
         }
 
+        function toggleFestiveTune() {
+            if (isTunePlaying) {
+                stopFestiveTune();
+            } else {
+                playCurrentFestiveTune();
+            }
+        }
+
         (function initSeasonalThemes() {
             const now = new Date();
             const isChristmasActive = now >= new Date('2026-12-24T00:00:00') && now <= new Date('2026-12-26T23:59:59');
@@ -852,46 +906,57 @@
             const popupBadge = document.getElementById('popup-badge');
             const popupTitle = document.getElementById('popup-title');
             const popupMsg = document.getElementById('popup-message');
-            const audioRow = document.getElementById('popup-audio-row');
-            const playBtn = document.getElementById('popup-play-btn');
+            const tuneBtn = document.getElementById('popup-tune-icon-btn');
             const ribbon = document.getElementById('festive-ribbon');
             const ribbonText = document.getElementById('festive-ribbon-text');
             const badges = document.getElementById('hero-festive-badges');
 
             const dismissed = sessionStorage.getItem('pe_popup_dismissed') === '1';
+            const hasTune = isChristmasActive || isNewYearActive || isRepublicDayActive || isIndependenceDayActive;
 
-            if (!dismissed && popup && (isChristmasActive || isNewYearActive || isRepublicDayActive || isIndependenceDayActive || isAdmissionPopupActive)) {
+            if (!dismissed && popup && (hasTune || isAdmissionPopupActive)) {
                 popup.style.display = 'flex';
+                if (hasTune && tuneBtn) {
+                    tuneBtn.style.display = 'inline-flex';
+                }
+
                 if (isChristmasActive) {
                     activeTuneMode = 'jingle';
-                    audioRow.style.display = 'flex';
                     popupCard.style.borderTopColor = '#166534';
-                    popupBadge.textContent = '🎄 Merry Christmas • Admissions Open (2027-28)';
+                    popupBadge.innerHTML = '🎄 Merry Christmas 2026 <span class="bell-swing">🔔</span>';
                     popupBadge.style.background = '#dcfce7';
                     popupBadge.style.color = '#166534';
-                    popupTitle.textContent = 'Merry Christmas 2026!';
-                    popupMsg.innerHTML = 'प्रिय अभिभावकों व विद्यार्थियों,<br><strong>Parashar Educational Academy</strong> की ओर से क्रिसमस की शुभकामनाएँ। सत्र <strong>2027-28</strong> के प्रवेश प्रारंभ हैं।';
-                    playBtn.innerHTML = '<i class="fa-solid fa-bell"></i> Play Jingle Bells';
+                    popupTitle.textContent = 'Merry Christmas!';
+                    popupMsg.innerHTML = '<strong>Parashar Educational Academy</strong> की ओर से<br>क्रिसमस की हार्दिक शुभकामनाएँ।<br>सत्र <strong>2027-28</strong> के प्रवेश प्रारंभ हैं।';
                 } else if (isRepublicDayActive || isIndependenceDayActive) {
                     activeTuneMode = 'anthem';
-                    audioRow.style.display = 'flex';
                     const label = isRepublicDayActive ? 'गणतंत्र दिवस (26 जनवरी 2027)' : 'स्वतंत्रता दिवस (15 अगस्त 2027)';
                     popupCard.style.borderTopColor = '#ea580c';
                     popupBadge.textContent = '🇮🇳 ' + label;
                     popupTitle.textContent = label;
-                    popupMsg.innerHTML = 'प्रिय अभिभावकों व विद्यार्थियों,<br><strong>' + label + '</strong> की शुभकामनाएँ। सत्र <strong>2027-28</strong> के प्रवेश प्रारंभ हैं।';
-                    playBtn.innerHTML = '<i class="fa-solid fa-music"></i> Play Anthem Tune';
+                    popupMsg.innerHTML = '<strong>Parashar Educational Academy</strong> की ओर से<br><strong>' + label + '</strong> की हार्दिक शुभकामनाएँ।<br>सत्र <strong>2027-28</strong> के प्रवेश प्रारंभ हैं।';
                 } else if (isNewYearActive) {
                     activeTuneMode = 'jingle';
-                    audioRow.style.display = 'flex';
-                    popupBadge.textContent = '✨ New Year 2027 • Admissions Open (2027-28)';
+                    popupBadge.innerHTML = '✨ Happy New Year 2027 <span class="bell-swing">🔔</span>';
                     popupTitle.textContent = 'Happy New Year 2027!';
-                    popupMsg.innerHTML = 'प्रिय अभिभावकों व विद्यार्थियों,<br>नववर्ष 2027, <strong>मकर संक्रांति</strong> एवं <strong>अर्धकुंभ हरिद्वार 2027</strong> की शुभकामनाएँ। सत्र <strong>2027-28</strong> के प्रवेश प्रारंभ हैं।';
-                    playBtn.innerHTML = '<i class="fa-solid fa-bell"></i> Play Festive Bell';
+                    popupMsg.innerHTML = 'नववर्ष 2027, <strong>मकर संक्रांति</strong> एवं <strong>अर्धकुंभ हरिद्वार 2027</strong><br>की हार्दिक शुभकामनाएँ।<br>सत्र <strong>2027-28</strong> के प्रवेश प्रारंभ हैं।';
                 } else {
                     popupBadge.textContent = '🎓 Admissions Open (2027-28)';
-                    popupTitle.textContent = 'Admissions Open (2027-28)';
-                    popupMsg.innerHTML = 'प्रिय अभिभावकों,<br><strong>Parashar Educational Academy</strong> (Playgroup to Class 8) में सत्र <strong>2027-28</strong> के लिए ऑनलाइन आवेदन प्रारंभ हैं।';
+                    popupTitle.textContent = 'Admissions Open';
+                    popupMsg.innerHTML = '<strong>Parashar Educational Academy</strong><br>Playgroup to Class 8 • सत्र <strong>2027-28</strong><br>ऑनलाइन आवेदन प्रारंभ हैं।';
+                }
+
+                // Auto-play tune on first touch/click inside the popup (browser policy safe)
+                if (hasTune) {
+                    const startOnFirstTap = (e) => {
+                        if (tuneHasAutoStarted) return;
+                        if (e.target.closest('#popup-close-x') || e.target.closest('.popup-close-btn') || e.target.closest('#popup-tune-icon-btn')) {
+                            return;
+                        }
+                        tuneHasAutoStarted = true;
+                        playCurrentFestiveTune();
+                    };
+                    popup.addEventListener('pointerdown', startOnFirstTap, { once: true });
                 }
             }
 
